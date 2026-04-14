@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflective Learning Journal</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Load html2pdf.js for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- Configure Tailwind with Brand Colours -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1f2a52',
+                        teal: '#00bec7',
+                        lightCyan: '#d2f0f0',
+                        greyBlue: '#8fa1a6',
+                        mediumCyan: '#aed9d9'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom scrollbars for text inputs */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #aed9d9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00bec7; }
+
+        /* Smooth focus transitions */
+        .input-focus-ring { transition: all 0.3s ease; }
+        .input-focus-ring:focus-within {
+            box-shadow: 0 0 0 2px #00bec7;
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-navy font-sans min-h-screen p-4 md:p-8">
+
+    <div class="w-full mx-auto space-y-6 fade-in" id="pdf-container">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-mediumCyan pb-4 mb-8">
+            <div>
+                <div class="flex items-center gap-2 mb-2 text-teal">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Guided Reflection</span>
+                </div>
+                <h1 class="text-3xl font-bold text-navy">The Learning Journal</h1>
+                <p class="text-sm text-greyBlue mt-1 max-w-xl">Deep learning occurs not just in the acquisition of knowledge, but in the examination of it. Use this space to question, integrate, and plan.</p>
+            </div>
+            <button onclick="generatePDF()" class="bg-navy hover:bg-opacity-90 text-white font-bold py-2.5 px-5 rounded-lg shadow-md transition-transform transform active:scale-95 flex items-center gap-2 text-sm" data-html2canvas-ignore>
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                Save or Print
+            </button>
+        </header>
+
+        <!-- Reflection Quote Banner -->
+        <div class="bg-navy text-white rounded-2xl p-8 relative overflow-hidden shadow-lg mb-8">
+            <i data-lucide="quote" class="absolute -top-4 -left-2 w-32 h-32 text-white opacity-5 transform -scale-x-100"></i>
+            <div class="relative z-10 text-center max-w-2xl mx-auto">
+                <p class="text-xl md:text-2xl font-light italic leading-relaxed mb-4">"Follow effective action with quiet reflection. From the quiet reflection will come even more effective action."</p>
+                <p class="text-teal font-bold text-sm tracking-widest uppercase">— Peter Drucker</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+            
+            <!-- Column 1: Takeaways & Questions (Left) -->
+            <div class="md:col-span-5 space-y-6">
+                
+                <!-- The 'What' (Key Takeaways) -->
+                <div class="bg-white rounded-xl shadow-sm border border-lightCyan p-6">
+                    <div class="flex items-center gap-3 mb-4 border-b border-lightCyan pb-3">
+                        <div class="p-2 bg-lightCyan text-teal rounded-lg">
+                            <i data-lucide="key" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-navy">The Examination</h2>
+                            <p class="text-[10px] text-greyBlue uppercase font-bold tracking-wider">Deconstruct your learning</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-navy mb-4 italic">What three truths or insights did you uncover today that challenged your previous understanding?</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-start input-focus-ring bg-slate-50 border border-lightCyan rounded-lg p-1">
+                            <span class="font-bold text-mediumCyan pl-2 pt-2">1.</span>
+                            <textarea class="w-full bg-transparent border-none focus:ring-0 p-2 text-sm text-navy resize-none min-h-[60px]" placeholder="Insight one..."></textarea>
+                        </div>
+                        <div class="flex gap-3 items-start input-focus-ring bg-slate-50 border border-lightCyan rounded-lg p-1">
+                            <span class="font-bold text-mediumCyan pl-2 pt-2">2.</span>
+                            <textarea class="w-full bg-transparent border-none focus:ring-0 p-2 text-sm text-navy resize-none min-h-[60px]" placeholder="Insight two..."></textarea>
+                        </div>
+                        <div class="flex gap-3 items-start input-focus-ring bg-slate-50 border border-lightCyan rounded-lg p-1">
+                            <span class="font-bold text-mediumCyan pl-2 pt-2">3.</span>
+                            <textarea class="w-full bg-transparent border-none focus:ring-0 p-2 text-sm text-navy resize-none min-h-[60px]" placeholder="Insight three..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The 'Unanswered' (Curiosity) -->
+                <div class="bg-white rounded-xl shadow-sm border border-lightCyan p-6">
+                    <div class="flex items-center gap-3 mb-4 border-b border-lightCyan pb-3">
+                        <div class="p-2 bg-lightCyan text-teal rounded-lg">
+                            <i data-lucide="help-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-navy">The Unknown</h2>
+                            <p class="text-[10px] text-greyBlue uppercase font-bold tracking-wider">Cultivate curiosity</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-navy mb-3 italic">What questions remain unanswered? What new curiosities or blind spots has this learning exposed?</p>
+                    <div class="input-focus-ring bg-slate-50 border border-lightCyan rounded-lg">
+                        <textarea class="w-full bg-transparent border-none focus:ring-0 p-4 text-sm text-navy resize-none min-h-[120px]" placeholder="I am still wondering about..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2: Journal & Application (Right) -->
+            <div class="md:col-span-7 space-y-6">
+                
+                <!-- The 'Why' (Deep Journal) -->
+                <div class="bg-white rounded-xl shadow-sm border border-lightCyan p-6 flex flex-col h-[calc(50%-12px)]">
+                    <div class="flex items-center gap-3 mb-4 border-b border-lightCyan pb-3">
+                        <div class="p-2 bg-teal text-white rounded-lg shadow-sm">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-navy">The Synthesis</h2>
+                            <p class="text-[10px] text-greyBlue uppercase font-bold tracking-wider">Deep reflection</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-navy mb-3 italic">Why do these insights matter? Examine how this new knowledge shifts your perspective on your daily work and interactions.</p>
+                    <div class="input-focus-ring bg-slate-50 border border-lightCyan rounded-lg flex-grow">
+                        <textarea class="w-full h-full bg-transparent border-none focus:ring-0 p-4 text-sm text-navy resize-none min-h-[160px]" placeholder="This shifts my perspective because..."></textarea>
+                    </div>
+                </div>
+
+                <!-- The 'How' (Practical Application) -->
+                <div class="bg-white rounded-xl shadow-sm border border-mediumCyan p-6 flex flex-col h-[calc(50%-12px)] relative overflow-hidden">
+                    <!-- Subtle background accent for the action area -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-lightCyan rounded-bl-full opacity-30 -z-0"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4 border-b border-lightCyan pb-3">
+                            <div class="p-2 bg-navy text-white rounded-lg shadow-sm">
+                                <i data-lucide="target" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-navy">The Commitment</h2>
+                                <p class="text-[10px] text-teal uppercase font-bold tracking-wider">Active experimentation</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-navy mb-4 italic">Knowledge untested remains mere theory. How will you actively experiment with this new skill in the coming week?</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-greyBlue mb-1 uppercase tracking-wider">1. Identify the Opportunity (When & Where)</label>
+                                <div class="input-focus-ring bg-white border border-mediumCyan rounded-lg shadow-sm">
+                                    <input type="text" class="w-full bg-transparent border-none focus:ring-0 p-3 text-sm text-navy" placeholder="e.g., During tomorrow's morning rush...">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-greyBlue mb-1 uppercase tracking-wider">2. Define the Action (What exactly will you do?)</label>
+                                <div class="input-focus-ring bg-white border border-mediumCyan rounded-lg shadow-sm">
+                                    <textarea class="w-full bg-transparent border-none focus:ring-0 p-3 text-sm text-navy resize-none min-h-[80px]" placeholder="e.g., I will pause and ask an open-ended question instead of giving the answer..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-navy text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-32 opacity-0 transition-all duration-500 z-50 flex items-center gap-3" data-html2canvas-ignore>
+        <div class="bg-teal p-1.5 rounded-full">
+            <i data-lucide="check" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+            <span class="block text-sm font-bold">Document Ready</span>
+            <span class="block text-xs opacity-80 text-lightCyan">Generating your PDF to save or print...</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 4000);
+        }
+
+        function generatePDF() {
+            showToast();
+
+            // Setup PDF options
+            const element = document.getElementById('pdf-container');
+            const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+            
+            // Reformat textareas to display properly in the PDF
+            const textareas = element.querySelectorAll('textarea');
+            const inputs = element.querySelectorAll('input');
+            
+            // Create a temporary clone for printing to modify elements without affecting the live UI
+            const clone = element.cloneNode(true);
+            
+            const cloneTextareas = clone.querySelectorAll('textarea');
+            const cloneInputs = clone.querySelectorAll('input');
+
+            // Transfer values from live DOM to the clone and replace inputs with divs for clean printing
+            textareas.forEach((ta, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = ta.value ? ta.value.replace(/\n/g, '<br>') : '<em style="color:#8fa1a6;">No entry recorded.</em>';
+                div.className = ta.className + ' overflow-visible h-auto min-h-0';
+                cloneTextareas[index].parentNode.replaceChild(div, cloneTextareas[index]);
+            });
+
+            inputs.forEach((input, index) => {
+                const div = document.createElement('div');
+                div.innerHTML = input.value || '<em style="color:#8fa1a6;">No entry recorded.</em>';
+                div.className = input.className;
+                cloneInputs[index].parentNode.replaceChild(div, cloneInputs[index]);
+            });
+
+            // Configure html2pdf
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     `Reflective_Journal_${today.replace(/ /g, '_')}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, windowWidth: 1024 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Generate
+            setTimeout(() => {
+                html2pdf().set(opt).from(clone).save();
+            }, 800);
+        }
+    </script>
+</body>
+</html>
